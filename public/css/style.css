@@ -1,4 +1,4 @@
-/* IRYNA DIL: ivory, ink and a deep plum accent; Cormorant Garamond + Jost. */
+/* IRYNA DIL: ivory, ink and a deep plum accent; Cormorant Garamond + Commissioner (both cover Ukrainian fully). */
 :root {
   --ivory: #f6f1ea;
   --paper: #fbf8f4;
@@ -11,7 +11,7 @@
   --gold: #b08a57;
   --line: rgba(27, 23, 21, .14);
   --serif: 'Cormorant Garamond', 'Times New Roman', serif;
-  --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Commissioner', 'Helvetica Neue', Arial, sans-serif;
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --max: 1320px;
   --ease: cubic-bezier(.2, .7, .2, 1);
