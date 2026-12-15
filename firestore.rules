@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// The public website can only CREATE enquiries. Nobody can read, edit or
+// delete them from the browser: read them in the Firebase console instead.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /enquiries/{id} {
+      allow create: if isValidEnquiry(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidEnquiry(d) {
+      return d.keys().hasOnly(['name', 'email', 'phone', 'topic', 'message', 'lang', 'createdAt'])
+        && d.keys().hasAll(['name', 'email', 'message', 'createdAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.email is string && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') && d.email.size() <= 200
+        && (!('phone' in d) || (d.phone is string && d.phone.size() <= 60))
+        && (!('topic' in d) || (d.topic is string && d.topic.size() <= 60))
+        && (!('lang' in d) || (d.lang is string && d.lang.size() <= 5))
+        && d.message is string && d.message.size() > 0 && d.message.size() <= 5000
+        && d.createdAt == request.time;
+    }
+  }
+}

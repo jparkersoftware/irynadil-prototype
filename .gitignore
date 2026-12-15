@@ -1,0 +1,9 @@
+# Full-size photo archive (~300 MB): kept locally, not in git
+originals/
+
+node_modules/
+*.log
+.firebase/
+.claude/
+.DS_Store
+Thumbs.db
