@@ -439,3 +439,11 @@ html:has(.has-proto-banner) { scroll-padding-top: calc(80px + var(--proto-h)); }
 
 /* The header's backdrop-filter would trap the fixed mobile menu inside the header bar. */
 .site-header.menu-open { backdrop-filter: none; background: var(--paper); }
+
+/* Six menu items (longer in Ukrainian): keep each on one line, tighten spacing on mid-size screens. */
+.nav a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .nav { gap: 1.25rem; }
+  .header-inner { gap: 1.25rem; }
+  .nav a { letter-spacing: .14em; }
+}

@@ -1,32 +1,13 @@
-import { COLLECTIONS, LOOKBOOKS, SOCIAL, HERO_IMAGE, thumb } from './data.js';
-import { STRINGS } from './i18n.js';
+import { COLLECTIONS, LOOKBOOKS, HERO_IMAGE, thumb } from './data.js';
+import { $, $$, t, getLang, onLangChange, observeReveals, initSite } from './site.js';
 
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-/* ---------------- Language ---------------- */
-let lang = localStorage.getItem('lang')
-  || (/^(uk|ru)/i.test(navigator.language) ? 'uk' : 'en');
-const t = (key) => STRINGS[lang][key] ?? STRINGS.en[key] ?? '';
-
-function applyLang() {
-  document.documentElement.lang = lang === 'uk' ? 'uk' : 'en';
-  document.title = t('meta.title');
-  $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  $$('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
-  $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+onLangChange(() => {
   renderCards();
   const status = $('#form-status');
   status.textContent = '';
   status.className = 'form-status';
   if (current) openGallery(current.id, { keepScroll: true });
-}
-
-$$('.lang button').forEach((b) => b.addEventListener('click', () => {
-  lang = b.dataset.lang;
-  localStorage.setItem('lang', lang);
-  applyLang();
-}));
+});
 
 /* ---------------- Collections & lookbooks ---------------- */
 const ALL = [...COLLECTIONS.map((c) => ({ ...c, kind: 'col' })), ...LOOKBOOKS.map((c) => ({ ...c, kind: 'look' }))];
@@ -175,27 +156,6 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
-/* ---------------- Social links ---------------- */
-const ICONS = {
-  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>',
-  facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z"/></svg>',
-  youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>',
-};
-const LABELS = { instagram: ['Instagram', '@irynadil'], facebook: ['Facebook', 'Iryna Dil'], youtube: ['YouTube', 'IRYNA DIL'] };
-
-function renderSocial() {
-  for (const [id, large] of [['social-footer', false], ['social-contact', true]]) {
-    $('#' + id).replaceChildren(...Object.entries(SOCIAL).map(([k, url]) => {
-      const li = document.createElement('li');
-      const [label, handle] = LABELS[k];
-      li.innerHTML = large
-        ? `<a href="${url}" target="_blank" rel="noopener">${ICONS[k]}<span>${label}</span><span class="handle">${handle}</span></a>`
-        : `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}">${ICONS[k]}</a>`;
-      return li;
-    }));
-  }
-}
-
 /* ---------------- Contact form ---------------- */
 const form = $('#contact-form');
 const status = $('#form-status');
@@ -214,7 +174,7 @@ form.addEventListener('submit', async (e) => {
     phone: form.phone.value.trim(),
     topic: form.topic.value,
     message: form.message.value.trim(),
-    lang,
+    lang: getLang(),
   };
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email);
   form.name.setAttribute('aria-invalid', String(!data.name));
@@ -245,41 +205,13 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-/* ---------------- Header, menu, hero, reveals ---------------- */
-const header = $('.site-header');
-const onScroll = () => header.classList.toggle('scrolled', scrollY > 40);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-const menuBtn = $('.menu-btn');
-const nav = $('#nav');
-function setMenu(open) {
-  menuBtn.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('open', open);
-  header.classList.toggle('menu-open', open);
-  document.body.classList.toggle('locked', open);
-}
-menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-$$('a', nav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-
+/* ---------------- Hero ---------------- */
 const hero = $('#hero-img');
 hero.addEventListener('load', () => hero.classList.add('loaded'), { once: true });
 hero.sizes = '(max-width: 900px) 100vw, 62vw';
 hero.srcset = `${HERO_IMAGE.small} 1200w, ${HERO_IMAGE.large} 2400w`;
 hero.src = HERO_IMAGE.large;
 
-let io;
-function observeReveals() {
-  if (!('IntersectionObserver' in window)) { $$('.reveal').forEach((el) => el.classList.add('in')); return; }
-  io ??= new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.reveal:not(.in)').forEach((el) => io.observe(el));
-}
-
 $$('.sig-card, .atelier-grid > *, .atelier-facts > *, .bespoke-grid > div, .contact-grid > *').forEach((el) => el.classList.add('reveal'));
-$('#year').textContent = new Date().getFullYear();
-
-renderSocial();
-applyLang();
+initSite();
 route();

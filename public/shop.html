@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — IRYNA DIL</title>
+  <meta name="description" content="Prototype online shop for IRYNA DIL: made-to-order dresses, coats, suits and blouses from the Kyiv atelier.">
+  <!-- PROTOTYPE: keep the prototype out of search results. Remove when going live. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Shop — IRYNA DIL (prototype)">
+  <meta property="og:image" content="https://jparkersoftware.github.io/irynadil-prototype/img/og.jpg">
+  <meta property="og:url" content="https://jparkersoftware.github.io/irynadil-prototype/shop.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/shop.css?v=1">
+</head>
+<body class="has-proto-banner solid-header shop-page" data-title-key="shop.meta">
+  <a class="skip" href="#shop">Skip to content</a>
+
+  <!-- PROTOTYPE banner: to remove, delete this element and the has-proto-banner class on <body>. -->
+  <div class="proto-banner" role="note" lang="uk">
+    <span class="proto-dot" aria-hidden="true"></span>
+    <span>Прототип вебсайту, розроблений компанією <strong lang="en">Parker Tech Ltd</strong></span>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="IRYNA DIL, home">IRYNA&nbsp;DIL</a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html#collections" data-i18n="nav.collections">Collections</a>
+        <a href="index.html#atelier" data-i18n="nav.atelier">Atelier</a>
+        <a href="index.html#bespoke" data-i18n="nav.bespoke">Bespoke</a>
+        <a href="shop.html" aria-current="page" data-i18n="nav.shop">Shop</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+        </div>
+        <button type="button" class="bag-btn" id="bag-open" data-i18n-aria="bag.open" aria-label="Open bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          <span class="bag-count" id="bag-count" hidden>0</span>
+        </button>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav">
+          <span class="sr-only" data-i18n="nav.menu">Menu</span>
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="shop">
+    <!-- Shop hero -->
+    <section class="shop-hero">
+      <div class="shop-hero-text">
+        <p class="kicker" data-i18n="shop.kicker">The atelier shop</p>
+        <h1 data-i18n="shop.title">Pieces made for you</h1>
+        <p class="shop-lede" data-i18n="shop.lede"></p>
+        <a class="btn btn-dark" href="#catalogue" data-i18n="shop.cta">Explore the pieces</a>
+        <p class="proto-note"><span class="proto-chip">PROTOTYPE</span> <span data-i18n="shop.protoNote"></span></p>
+      </div>
+      <div class="shop-hero-art" aria-hidden="true">
+        <figure class="art art-1"><img src="img/aw-2022-23/40.webp" alt=""></figure>
+        <figure class="art art-2"><img src="img/ss-2022/02.webp" alt=""></figure>
+        <figure class="art art-3"><img src="img/aw-2020-21/18.webp" alt=""></figure>
+        <span class="art-caption">IRYNA DIL · Kyiv</span>
+      </div>
+    </section>
+
+    <!-- PROTOTYPE ribbon -->
+    <div class="proto-tape" role="note" aria-label="Prototype: this shop is not live">
+      <div class="proto-tape-track" aria-hidden="true">
+        <span>PROTOTYPE</span><i>✦</i><span>ПРОТОТИП</span><i>✦</i><span>NOT LIVE</span><i>✦</i><span>НЕ АКТИВНИЙ</span><i>✦</i>
+        <span>PROTOTYPE</span><i>✦</i><span>ПРОТОТИП</span><i>✦</i><span>NOT LIVE</span><i>✦</i><span>НЕ АКТИВНИЙ</span><i>✦</i>
+        <span>PROTOTYPE</span><i>✦</i><span>ПРОТОТИП</span><i>✦</i><span>NOT LIVE</span><i>✦</i><span>НЕ АКТИВНИЙ</span><i>✦</i>
+        <span>PROTOTYPE</span><i>✦</i><span>ПРОТОТИП</span><i>✦</i><span>NOT LIVE</span><i>✦</i><span>НЕ АКТИВНИЙ</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- Catalogue -->
+    <section class="catalogue" id="catalogue">
+      <div class="shop-toolbar">
+        <div class="chips" id="chips" role="tablist" aria-label="Categories"></div>
+        <div class="toolbar-right">
+          <span class="result-count" id="result-count" aria-live="polite"></span>
+          <label class="select">
+            <span class="sr-only" data-i18n="shop.sort">Sort</span>
+            <select id="sort">
+              <option value="featured" data-i18n="shop.sort.featured"></option>
+              <option value="asc" data-i18n="shop.sort.priceAsc"></option>
+              <option value="desc" data-i18n="shop.sort.priceDesc"></option>
+            </select>
+          </label>
+          <label class="select select-small">
+            <span class="sr-only" data-i18n="shop.currency">Currency</span>
+            <select id="currency">
+              <option value="EUR">€ EUR</option>
+              <option value="USD">$ USD</option>
+              <option value="UAH">₴ UAH</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="p-grid" id="p-grid"></div>
+    </section>
+
+    <!-- Services -->
+    <section class="services">
+      <div class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 30 10M26 8l6 6M12 28c-3 1-5 3-5 5 2 0 4-2 5-5z" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="30" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        <h3 data-i18n="svc.1.t"></h3><p data-i18n="svc.1.b"></p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="15" width="32" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M10 15v4M16 15v6M22 15v4M28 15v6" stroke="currentColor" stroke-width="1.1"/></svg>
+        <h3 data-i18n="svc.2.t"></h3><p data-i18n="svc.2.b"></p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6 20h28M20 6c-5 5-5 23 0 28M20 6c5 5 5 23 0 28" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        <h3 data-i18n="svc.3.t"></h3><p data-i18n="svc.3.b"></p>
+      </div>
+    </section>
+
+    <!-- Bespoke call-out -->
+    <section class="shop-bespoke">
+      <img src="img/aw-2022-23/41.webp" alt="" loading="lazy">
+      <div class="shop-bespoke-text">
+        <h2 data-i18n="shop.bespoke.t"></h2>
+        <p data-i18n="shop.bespoke.b"></p>
+        <a class="btn btn-light" href="index.html#contact" data-i18n="shop.bespoke.cta"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="wordmark wordmark-footer">IRYNA DIL</p>
+        <p class="footer-tag" data-i18n="brand.tagline">Ukrainian Designer Fashion House</p>
+      </div>
+      <ul class="social" id="social-footer"></ul>
+      <p class="footer-legal">© <span id="year"></span> IRYNA DIL. <span data-i18n="footer.rights"></span> · <span data-i18n="footer.made"></span> 🇺🇦</p>
+    </div>
+  </footer>
+
+  <!-- Product detail -->
+  <div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pd-name" hidden>
+    <div class="pd-backdrop" data-close></div>
+    <div class="pd-panel">
+      <button type="button" class="icon-btn pd-close" data-close data-i18n-aria="pd.close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.4"/></svg>
+      </button>
+      <div class="pd-media">
+        <div class="pd-stage" id="pd-stage"><img id="pd-img" alt=""></div>
+        <div class="pd-views" id="pd-views"></div>
+      </div>
+      <div class="pd-info">
+        <p class="kicker" id="pd-collection"></p>
+        <h2 id="pd-name"></h2>
+        <p class="pd-price" id="pd-price"></p>
+        <div class="pd-badges" id="pd-badges"></div>
+        <p class="pd-desc" id="pd-desc"></p>
+        <p class="pd-colour"><span data-i18n="pd.colour">Colour</span>: <strong id="pd-colour"></strong></p>
+        <fieldset class="pd-sizes">
+          <legend data-i18n="pd.size">Size</legend>
+          <div class="size-row" id="pd-sizes"></div>
+          <p class="pd-error" id="pd-error" role="alert"></p>
+        </fieldset>
+        <button type="button" class="btn btn-dark pd-add" id="pd-add" data-i18n="pd.add">Add to bag</button>
+        <a class="pd-fitting" href="index.html#contact" data-i18n="pd.fitting">Book a fitting</a>
+        <div class="pd-acc">
+          <details open><summary data-i18n="pd.acc1.t"></summary><p data-i18n="pd.acc1.b"></p></details>
+          <details><summary data-i18n="pd.acc2.t"></summary><p data-i18n="pd.acc2.b"></p></details>
+          <details><summary data-i18n="pd.acc3.t"></summary><p data-i18n="pd.acc3.b"></p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag drawer -->
+  <div class="bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
+    <div class="bag-backdrop" data-close></div>
+    <aside class="bag-panel">
+      <div class="bag-head">
+        <h2 id="bag-title" data-i18n="bag.title">Your bag</h2>
+        <button type="button" class="icon-btn" data-close data-i18n-aria="pd.close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </div>
+      <ul class="bag-items" id="bag-items"></ul>
+      <div class="bag-empty" id="bag-empty">
+        <p data-i18n="bag.empty"></p>
+        <button type="button" class="btn btn-dark" data-close data-i18n="bag.browse"></button>
+      </div>
+      <div class="bag-foot" id="bag-foot">
+        <div class="bag-total"><span data-i18n="bag.subtotal">Subtotal</span><strong id="bag-subtotal"></strong></div>
+        <p class="bag-note" data-i18n="bag.note"></p>
+        <button type="button" class="btn btn-dark bag-checkout" id="bag-checkout" data-i18n="bag.checkout">Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Prototype checkout notice -->
+  <div class="proto-modal" id="proto-modal" role="alertdialog" aria-modal="true" aria-labelledby="proto-title" hidden>
+    <div class="proto-modal-card">
+      <span class="proto-stamp">PROTOTYPE</span>
+      <h2 id="proto-title" data-i18n="proto.checkoutTitle"></h2>
+      <p data-i18n="proto.checkoutText"></p>
+      <button type="button" class="btn btn-dark" id="proto-ok" data-i18n="proto.ok"></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>

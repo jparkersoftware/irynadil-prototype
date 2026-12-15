@@ -22,6 +22,24 @@ public/
 firestore.rules         the public can only create enquiries, never read them
 ```
 
+## Shop (prototype mock-up)
+
+`shop.html` is a design mock-up of an online shop. It has category filters,
+sorting, € / $ / ₴ prices, a product view with close-ups and sizes, and a bag
+kept in the browser. A tilted **PROTOTYPE / ПРОТОТИП** ribbon runs across the
+page, and checkout only shows a "not live yet" notice.
+
+- `js/products.js`: the 20 products. The photos are real IRYNA DIL runway looks,
+  but **names, prices and descriptions are placeholders** for Iryna to replace.
+- `js/shop.js`: shop behaviour. The currency rates in `RATES` are illustrative.
+- `css/shop.css`: shop styling. The ribbon is the `PROTOTYPE tape` block.
+- `scripts/contact-sheet.mjs` makes a numbered sheet of a collection's photos,
+  which helps when choosing new product images.
+
+A real shop would need a payment provider (e.g. Stripe or a Ukrainian provider
+such as LiqPay or WayForPay), stock and order management, and delivery and
+returns terms.
+
 ## Prototype on GitHub Pages
 
 Every push to `main` publishes `public/` to
