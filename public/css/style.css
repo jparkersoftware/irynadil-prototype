@@ -432,9 +432,9 @@ html:has(.has-proto-banner) { scroll-padding-top: calc(80px + var(--proto-h)); }
 .has-proto-banner .gallery, .has-proto-banner .lightbox { top: var(--proto-h); }
 .has-proto-banner .hero-content { padding-top: calc(6rem + var(--proto-h)); }
 @media (max-width: 900px) { .has-proto-banner .nav { top: var(--proto-h); } }
-@media (max-width: 560px) {
-  .has-proto-banner { --proto-h: 34px; }
-  .proto-banner { font-size: .62rem; letter-spacing: .1em; }
+@media (max-width: 760px) {
+  .has-proto-banner { --proto-h: 44px; }
+  .proto-banner { font-size: .62rem; letter-spacing: .08em; line-height: 1.35; white-space: normal; text-align: center; }
 }
 
 /* The header's backdrop-filter would trap the fixed mobile menu inside the header bar. */

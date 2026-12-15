@@ -29,7 +29,8 @@ https://jparkersoftware.github.io/irynadil-prototype/ via `.github/workflows/pag
 
 The prototype differs from the real site in three marked places. Remove them when
 going live:
-- The yellow **"Prototype Website Developed by Parker Tech Ltd"** banner: the
+- The yellow banner, **«Прототип вебсайту, розроблений компанією Parker Tech Ltd»**
+  ("Prototype website developed by Parker Tech Ltd"): the
   `proto-banner` element and the `has-proto-banner` class in `index.html`, and the
   `PROTOTYPE banner` block at the end of `css/style.css`.
 - `<meta name="robots" content="noindex, nofollow">` in `index.html`.
