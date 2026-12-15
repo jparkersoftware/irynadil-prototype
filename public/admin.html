@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner area — IRYNA DIL</title>
+  <!-- PROTOTYPE owner area: demo sign-in and demo data only. Never indexed. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/admin.css?v=2">
+  <script>
+    // Pick the right screen before first paint (no flash of the sign-in page).
+    if (sessionStorage.getItem('irynadil-owner-demo') || localStorage.getItem('irynadil-owner-demo')) {
+      document.documentElement.classList.add('signed-in');
+    }
+  </script>
+</head>
+<body class="has-proto-banner admin" data-title-key="admin.meta">
+
+  <!-- PROTOTYPE banner: to remove, delete this element and the has-proto-banner class on <body>. -->
+  <div class="proto-banner" role="note" lang="uk">
+    <span class="proto-dot" aria-hidden="true"></span>
+    <span>Прототип вебсайту, розроблений компанією <strong lang="en">Parker Tech Ltd</strong></span>
+  </div>
+
+  <!-- ============ Demo sign-in ============ -->
+  <section class="login" id="login" aria-labelledby="login-title">
+    <div class="login-art" aria-hidden="true">
+      <img src="img/aw-2020-21/18.webp" alt="">
+      <div class="login-art-text">
+        <p class="wordmark">IRYNA&nbsp;DIL</p>
+        <p class="login-quote" data-i18n="manifesto.quote"></p>
+      </div>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-top">
+        <a class="login-back" href="index.html">← <span data-i18n="login.back">Back to the website</span></a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="uk" aria-pressed="false">UA</button>
+        </div>
+      </div>
+
+      <form class="login-form" id="login-form" autocomplete="off">
+        <p class="kicker" data-i18n="login.kicker">Owner area</p>
+        <h1 id="login-title" data-i18n="login.title">Welcome back</h1>
+        <p class="login-lede" data-i18n="login.lede"></p>
+
+        <div class="proto-note" role="note">
+          <span class="proto-stamp-sm" data-i18n="proto.title">Prototype</span>
+          <div>
+            <strong data-i18n="login.protoTitle">Prototype sign-in</strong>
+            <p data-i18n="login.protoText"></p>
+          </div>
+        </div>
+
+        <!-- Read-only demo values: nobody can type a real password into this prototype. -->
+        <label class="field">
+          <span data-i18n="login.email">Email</span>
+          <input type="text" value="owner@irynadil.demo" readonly tabindex="-1" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field">
+          <span data-i18n="login.password">Password</span>
+          <input type="password" value="prototype" readonly tabindex="-1" autocomplete="off">
+        </label>
+        <div class="login-row">
+          <label class="check"><input type="checkbox" id="remember"> <span data-i18n="login.remember"></span></label>
+          <button type="button" class="link-btn" data-action="proto" data-i18n="login.forgot">Forgot password?</button>
+        </div>
+        <button class="btn btn-dark login-submit" type="submit" id="login-submit" data-i18n="login.submit">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ Dashboard ============ -->
+  <div class="app" id="app">
+    <aside class="side" id="side" aria-label="Owner area">
+      <div class="side-brand">
+        <a class="wordmark" href="#/overview">IRYNA&nbsp;DIL</a>
+        <p class="side-kicker" data-i18n="login.kicker">Owner area</p>
+        <p class="demo-badge"><span class="proto-dot" aria-hidden="true"></span><span data-i18n="side.demo">Prototype · demo data</span></p>
+      </div>
+      <nav class="side-nav" id="side-nav">
+        <a href="#/overview" data-route="overview"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg><span data-i18n="nav.overview">Overview</span></a>
+        <a href="#/orders" data-route="orders"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span data-i18n="nav.orders">Orders</span><b class="count" id="count-orders" hidden></b></a>
+        <a href="#/visitors" data-route="visitors"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5S9.4 5.9 12 3.5z"/></svg><span data-i18n="nav.visitors">Visitors</span><i class="live-dot" aria-hidden="true"></i></a>
+        <a href="#/enquiries" data-route="enquiries"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13"/><path d="m4 6.5 8 6 8-6"/></svg><span data-i18n="nav.enquiries">Enquiries</span><b class="count" id="count-enq" hidden></b></a>
+        <a href="#/fittings" data-route="fittings"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span data-i18n="nav.fittings">Calendar</span></a>
+        <a href="#/products" data-route="products"><svg viewBox="0 0 24 24"><path d="M12 6.5a2 2 0 1 1 2-2"/><path d="M12 6.5v1.8L3.5 15c-.9.7-.4 2 .7 2h15.6c1.1 0 1.6-1.3.7-2L12 8.3"/></svg><span data-i18n="nav.products">Pieces</span></a>
+        <a href="#/customers" data-route="customers"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 6.6M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg><span data-i18n="nav.customers">Customers</span></a>
+        <a href="#/settings" data-route="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i18n="nav.settings">Settings</span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="who">
+          <span class="avatar" data-i18n="owner.initials">ID</span>
+          <div><strong data-i18n="owner.name">Iryna Dil</strong><small data-i18n="side.owner">Owner</small></div>
+        </div>
+        <a class="side-link" href="index.html" target="_blank" rel="noopener"><span data-i18n="side.viewSite">View website</span> ↗</a>
+        <button type="button" class="side-link" data-action="signout" data-i18n="side.signout">Sign out</button>
+      </div>
+    </aside>
+    <div class="side-scrim" data-action="side-close"></div>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <button type="button" class="icon-btn menu-toggle" data-action="side-open" data-i18n-aria="common.menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="page-title"></h1>
+          <p id="page-sub"></p>
+        </div>
+        <div class="topbar-tools">
+          <p class="today-date" id="today-date"></p>
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="uk" aria-pressed="false">UA</button>
+          </div>
+          <span class="avatar avatar-sm" data-i18n="owner.initials">ID</span>
+        </div>
+      </header>
+      <div class="view" id="view"></div>
+    </main>
+  </div>
+
+  <!-- Side panel for an order, customer or appointment -->
+  <div class="drawer-scrim" data-action="close-drawer"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1">
+    <button type="button" class="icon-btn drawer-close" data-action="close-drawer" data-i18n-aria="common.close" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="slip" id="slip" aria-hidden="true"></div>
+
+  <script type="module" src="js/admin.js?v=2"></script>
+</body>
+</html>

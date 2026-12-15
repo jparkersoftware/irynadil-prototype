@@ -64,6 +64,7 @@ function renderSocial() {
 /* ---------------- Header & menu ---------------- */
 function initHeader() {
   const header = $('.site-header');
+  if (!header) return; // e.g. the owner area, which has its own layout
   // Pages without a dark hero keep the solid header all the time.
   const solid = document.body.classList.contains('solid-header');
   const onScroll = () => header.classList.toggle('scrolled', solid || scrollY > 40);

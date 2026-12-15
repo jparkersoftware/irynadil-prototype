@@ -11,6 +11,7 @@ export const STRINGS = {
     'nav.bespoke': 'Bespoke',
     'nav.contact': 'Contact',
     'nav.menu': 'Menu',
+    'footer.owner': 'Owner login',
 
     'hero.kicker': 'Kyiv · since 2012',
     'hero.title': 'Embroidery as a second skin',
@@ -175,6 +176,7 @@ export const STRINGS = {
     'nav.bespoke': 'Індивідуальний пошив',
     'nav.contact': 'Контакти',
     'nav.menu': 'Меню',
+    'footer.owner': 'Вхід для власника',
 
     'hero.kicker': 'Київ · з 2012 року',
     'hero.title': 'Вишивка як друга шкіра',

@@ -40,6 +40,35 @@ A real shop would need a payment provider (e.g. Stripe or a Ukrainian provider
 such as LiqPay or WayForPay), stock and order management, and delivery and
 returns terms.
 
+## Owner area (prototype mock-up)
+
+`admin.html` (linked as "Owner login" in the footer) is a mock-up of the shop
+owner's dashboard. Its sign-in is a demo: the fields are pre-filled and
+read-only, and nothing is checked or sent. Everything inside runs on
+**fictional demo data** (`js/admin-data.js`, generated from a fixed seed with
+dates relative to today), in English and Ukrainian (`js/admin-i18n.js`).
+
+| Page | What it shows |
+|---|---|
+| Overview | Sales, orders, visitors, conversion, weekly sales chart, what needs attention, a live visitor map, today's appointments |
+| Orders | Filter and search, then process each order: confirm → production → ready → shipped (tracking number) → delivered, cancel and refund, email the customer, print a packing slip, export CSV |
+| Visitors | World / Europe map of visitors by city with live pulses, visitors per day, countries, cities, traffic sources, devices, top pages, shop funnel |
+| Enquiries | Contact-form inbox with replies drafted in the customer's language |
+| Calendar | Week view of fittings, measurements and consultations |
+| Pieces | Views, orders and making time per piece, with a show/hide switch |
+| Customers | Spend, history and measurements on file |
+| Settings | What a live build would connect: payments, delivery, Telegram/email alerts, team access, security |
+
+Changes made in the demo are kept in the browser's localStorage only;
+Settings → "Reset demo data" clears them. The map uses `d3-geo`,
+`topojson-client` and `world-atlas`, loaded from jsDelivr when needed.
+
+A live version would need: real sign-in (e.g. Firebase Authentication with
+two-step verification) and Firestore rules that only let the owner read
+orders and enquiries; orders written by the payment provider's webhook;
+privacy-friendly analytics (e.g. Plausible or Google Analytics 4) for the
+visitor figures; and Nova Poshta / DHL integrations for tracking.
+
 ## Prototype on GitHub Pages
 
 Every push to `main` publishes `public/` to
