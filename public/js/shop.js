@@ -250,6 +250,7 @@ function renderBag() {
 
 function openBag() {
   closeProduct();
+  $('#toast').classList.remove('show'); // the bag itself confirms what was added; don't cover its checkout button
   lastFocus = document.activeElement;
   bagEl.hidden = false;
   document.body.classList.add('locked');
