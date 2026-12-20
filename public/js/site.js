@@ -13,6 +13,8 @@ const listeners = [];
 
 export const getLang = () => lang;
 export const t = (key) => STRINGS[lang][key] ?? STRINGS.en[key] ?? '';
+/** "41 образ", "34 образи", "3 pieces": picks key.one / key.few / key.many / key.other by the language's plural rules. */
+export const count = (n, key) => `${n} ${t(`${key}.${new Intl.PluralRules(lang === 'uk' ? 'uk' : 'en').select(n)}`) || t(key)}`;
 /** Run `fn` now-ish (on first applyLang) and whenever the language changes. */
 export const onLangChange = (fn) => listeners.push(fn);
 

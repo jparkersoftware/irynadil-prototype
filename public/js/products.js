@@ -33,7 +33,7 @@ export const PRODUCTS = [
     colour: { en: 'Amber', uk: 'Бурштин' },
     desc: {
       en: 'Liquid satin wrap gown with full sleeves and a deep neckline, cut to move beautifully.',
-      uk: 'Сукня на запах із рідкого атласу, з об’ємними рукавами та глибоким вирізом, що красиво рухається.',
+      uk: 'Сукня на запах із текучого атласу, з об’ємними рукавами й глибоким вирізом — красиво рухається разом із вами.',
     },
   },
   {

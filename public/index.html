@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body class="has-proto-banner">
   <a class="skip" href="#main">Skip to content</a>
@@ -124,10 +124,16 @@
 
     <!-- Lookbooks -->
     <section class="section lookbooks" id="lookbooks" aria-labelledby="look-title">
-      <header class="section-head">
-        <p class="kicker" data-i18n="look.kicker">Editorial</p>
-        <h2 id="look-title" data-i18n="look.title">Lookbooks</h2>
-      </header>
+      <div class="look-head">
+        <header class="section-head">
+          <p class="kicker" data-i18n="look.kicker">Editorial</p>
+          <h2 id="look-title" data-i18n="look.title">Lookbooks</h2>
+        </header>
+        <div class="strip-nav">
+          <button class="icon-btn" type="button" data-strip="-1" data-i18n-aria="look.prev" aria-label="Previous lookbooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="icon-btn" type="button" data-strip="1" data-i18n-aria="look.next" aria-label="More lookbooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
       <div class="look-strip" id="lookbook-strip"></div>
     </section>
 
@@ -289,6 +295,6 @@
     </button>
   </div>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>

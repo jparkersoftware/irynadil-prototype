@@ -554,10 +554,16 @@ function openCancel(id) {
     <button type="button" class="btn btn-danger btn-sm" data-action="confirm-cancel" data-id="${id}">${esc(t('cancel.confirm'))}</button></div>`);
 }
 
+/** Ukrainian greetings need the vocative: Олена → Олено, Анастасія → Анастасіє. Other names are left as they are. */
+function vocative(name, l) {
+  if (l !== 'uk' || !/[а-яіїєґ]$/i.test(name)) return name;
+  return name.replace(/ія$/, 'іє').replace(/([жчшщ])а$/, '$1е').replace(/а$/, 'о').replace(/я$/, 'е');
+}
+
 function openEmail(id) {
   const o = getOrder(id), c = customerById[o.customerId];
   const first = loc(c.name).split(' ')[0];
-  const body = [tf('tmpl.hello', { name: first }), '', tf('tmpl.' + o.status, { tracking: o.tracking || '—' }), '', t('tmpl.sign')].join('\n');
+  const body = [tf('tmpl.hello', { name: vocative(first, getLang()) }), '', tf('tmpl.' + o.status, { tracking: o.tracking || '—' }), '', t('tmpl.sign')].join('\n');
   openModal(`<form data-form="email">
     <h2>${esc(tf('email.title', { name: loc(c.name) }))}</h2>
     <label class="field"><span>${esc(t('email.to'))}</span><input value="${esc(c.email)}" readonly></label>
@@ -689,7 +695,7 @@ function viewEnquiries(view) {
 function replyDraft(e, c) {
   const l = /[а-яіїєґ]/i.test(e.message) ? 'uk' : 'en';
   const S = ADMIN_STRINGS[l];
-  return `${S['tmpl.hello'].replace('{name}', c.name[l].split(' ')[0])}\n\n\n${S['tmpl.sign']}`;
+  return `${S['tmpl.hello'].replace('{name}', vocative(c.name[l].split(' ')[0], l))}\n\n\n${S['tmpl.sign']}`;
 }
 
 /* ----- Calendar ----- */

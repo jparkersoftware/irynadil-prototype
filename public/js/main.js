@@ -1,5 +1,5 @@
 import { COLLECTIONS, LOOKBOOKS, HERO_IMAGE, thumb } from './data.js';
-import { $, $$, t, getLang, onLangChange, observeReveals, initSite } from './site.js';
+import { $, $$, t, count, getLang, onLangChange, observeReveals, initSite } from './site.js';
 
 onLangChange(() => {
   renderCards();
@@ -19,7 +19,7 @@ function card(c, featured = false) {
   btn.type = 'button';
   btn.className = 'col-card reveal' + (featured ? ' featured' : '');
   btn.dataset.id = c.id;
-  const unit = c.kind === 'col' ? t('looks') : t('images');
+  const unit = c.kind === 'col' ? 'looks' : 'images';
   btn.setAttribute('aria-label', `${t('view')}: ${seasonName(c)}`);
   btn.innerHTML = `
     <div class="frame" data-view="${t('view')} →">
@@ -30,7 +30,7 @@ function card(c, featured = false) {
         <span class="col-name">${seasonCode(c)}</span>
         <span class="col-season">${t('season.' + c.season)}</span>
       </div>
-      <span class="col-count">${c.images.length} ${unit}</span>
+      <span class="col-count">${count(c.images.length, unit)}</span>
     </div>`;
   btn.addEventListener('click', () => { location.hash = 'c/' + c.id; });
   return btn;
@@ -42,7 +42,20 @@ function renderCards() {
   grid.replaceChildren(...ALL.filter((c) => c.kind === 'col').map((c, i) => card(c, i === 0)));
   strip.replaceChildren(...ALL.filter((c) => c.kind === 'look').map((c) => card(c)));
   observeReveals();
+  updateStripNav();
 }
+
+/* Arrows for mouse users; touch screens swipe the strip. */
+const stripEl = $('#lookbook-strip');
+function updateStripNav() {
+  const max = stripEl.scrollWidth - stripEl.clientWidth - 2;
+  $$('[data-strip]').forEach((b) => { b.disabled = b.dataset.strip < 0 ? stripEl.scrollLeft <= 2 : stripEl.scrollLeft >= max; });
+}
+$$('[data-strip]').forEach((b) => b.addEventListener('click', () => {
+  stripEl.scrollBy({ left: b.dataset.strip * stripEl.clientWidth * 0.75, behavior: 'smooth' });
+}));
+stripEl.addEventListener('scroll', updateStripNav, { passive: true });
+addEventListener('resize', updateStripNav);
 
 /* ---------------- Gallery + lightbox ---------------- */
 const gallery = $('#gallery');

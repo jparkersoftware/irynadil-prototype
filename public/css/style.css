@@ -130,7 +130,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 @media (max-width: 900px) {
   .hero-media { left: 0; }
-  .hero-media img { object-position: 100% 25%; }
+  .hero-media img { object-position: 78% 20%; } /* keep the standing model in frame on phones */
   .hero-media::after {
     background:
       linear-gradient(90deg, rgba(23,19,14,.95) 0%, rgba(23,19,14,.6) 12%, rgba(23,19,14,0) 30%),
@@ -225,8 +225,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .look-strip {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 23%);
   gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem;
-  scrollbar-width: thin; scrollbar-color: var(--sand) transparent;
+  overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--sand) transparent;
 }
+.look-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.strip-nav { display: none; gap: .6rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.strip-nav .icon-btn:disabled { opacity: .3; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .strip-nav { display: flex; } }
 .look-strip .col-card { scroll-snap-align: start; }
 
 /* Atelier */

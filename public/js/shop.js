@@ -2,7 +2,7 @@
 // localStorage. Checkout deliberately goes nowhere.
 import { PRODUCTS, CATEGORIES } from './products.js';
 import { COLLECTIONS, thumb } from './data.js';
-import { $, $$, t, getLang, onLangChange, initSite } from './site.js';
+import { $, $$, t, count, getLang, onLangChange, initSite } from './site.js';
 
 /* ---------------- State ---------------- */
 const state = {
@@ -91,7 +91,7 @@ function productCard(p, i) {
 function renderGrid() {
   const list = visibleProducts();
   $('#p-grid').replaceChildren(...list.map(productCard));
-  $('#result-count').textContent = `${list.length} ${t('shop.pieces')}`;
+  $('#result-count').textContent = count(list.length, 'shop.pieces');
 }
 
 $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; renderGrid(); });

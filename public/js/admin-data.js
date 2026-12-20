@@ -224,7 +224,7 @@ const E = (daysAgo, h, customerId, topic, message, handled = false) =>
 export const ENQUIRIES = [
   E(0, 9, 'olena-kovalenko', 'bespoke', 'Добрий день! Хочу замовити вечірню сукню на благодійний бал у березні, щось у дусі колекції осінь–зима 2022–23. Коли можна прийти на консультацію?'),
   E(0, 8, 'charlotte-hughes', 'wedding', 'Hello, I am getting married in June in Lviv and I would love a dress with your hand embroidery. Do you work with international brides, and how many fittings would I need?'),
-  E(1, 18, 'daria-lysenko', 'sizing', 'Підкажіть, будь ласка, яку модель жакета «Золотий сад» обрати, якщо в мене плечі ширші за стегна? Мій зріст 168.'),
+  E(1, 18, 'daria-lysenko', 'sizing', 'Підкажіть, будь ласка, який розмір блузи «Золотий сад» обрати, якщо в мене плечі ширші за стегна? Мій зріст 168.'),
   E(1, 11, 'laila-haddad', 'order', 'Could the Moonlight gown be made with long sleeves? I would also need it shipped to Dubai before 20 January.'),
   E(2, 15, 'hana-novak', 'press', 'I am a fashion editor in Prague preparing a feature on Ukrainian designers. Could we borrow two looks for a shoot in February?', true),
   E(4, 10, 'giulia-romano', 'wholesale', 'We run a concept store in Milan and would like to discuss stocking a capsule of your blouses for SS. Do you have a line sheet?'),
